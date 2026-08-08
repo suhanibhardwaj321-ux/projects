@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome,{{user}}</h2>
+<div class="card">
+    <h3>Resume Analyser</h3>
+
+    <form method="POST"  enctype="multipart/form-data">
+        <textarea name="resume" placeholder="Paste your resume text here (optional)"></textarea>
+        <p>OR upload file:</p>
+        <input type="file" name="file">
+        <input name="role" placeholder="What do you want to become? (e.g. Backend Engineer)" required>
+        <button type="submit">Analyze</button>
+    </form> 
+
+</div>
+{% if result %}
+<div class="red">
+  {% if result.error %}
+  <p style="color:red;">Error: {{ result.error }}</p>
+  {% endif %}
+
+  {% if result.summary %}
+    <h3>Summary</h3>
+    <p>{{ result.summary }}</p>
+  {% endif %}
+
+  {% if result.strengths %}
+    <h3>Strengths</h3>
+    <ul>
+      {% for s in result.strengths %}
+        <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if result.areas_for_improvement %}
+    <h3>Areas for Improvement</h3>
+    <ul>
+      {% for s in result.areas_for_improvement %}
+        <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  {% if result.matched_sentences %}
+    <h3>Resume Highlights</h3>
+    <ul>
+      {% for s in result.matched_sentences %}
+        <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+  <h3>Skills</h3>
+  <ul>
+    {% for s in result.get("skills",[]) %}
+      <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+
+  <h3>Missing Skills</h3>
+  <ul>
+    {% for s in result.get("missing_skills",[]) %}
+      <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+  
+  <h3>Roadmap</h3>
+  <ul>
+    {% for item in result.get("roadmap",[]) %}
+      <li>
+        {% if item.skill %}
+          <strong>{{ item.skill }}</strong>: {{ item.advice }}
+        {% else %}
+          {{ item }}
+        {% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+
+  {% if result.recommendations %}
+    <h3>Recommendations</h3>
+    <ul>
+      {% for s in result.recommendations %}
+        <li>{{ s }}</li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+
+   <h3>Interview Questions</h3>
+  <ul>
+    {% for s in result.get("interview_questions",[]) %}
+      <li>{{ s }}</li>
+    {% endfor %}
+  </ul>
+
+  {% if result.note %}
+    <p><em>{{ result.note }}</em></p>
+  {% endif %}
+
+</div>
+{% endif %}
+{% endblock %}

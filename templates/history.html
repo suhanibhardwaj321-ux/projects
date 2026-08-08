@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>Your History</h2>
+{% for r in reports %}
+<div class="card">
+    <p><strong>Resume Preview:</strong></p>
+    <p>{{ r.resume_text[:150] }}</p> <!-- r.resume_text sahi naam hai -->
+
+    <hr>
+    <h3>Skills</h3>
+      <ul>
+        {% for s in r.results.get("skills",[]) %}
+          <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+
+      <h3>Missing Skills</h3>
+      <ul>
+        {% for s in r.results.get("missing_skills",[]) %}
+          <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+      
+    <h3>Roadmap</h3>
+      <ul>
+        {% for item in r.results.get("roadmap",[]) %}
+          <li>
+            {% if item.skill %}
+              <strong>{{ item.skill }}</strong>: {{ item.advice }}
+            {% else %}
+              {{ item }}
+            {% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+
+    <h3>Interview Questions List</h3>
+      <ul>
+        {% for s in r.results.get("interview_questions",[]) %}
+          <li>{{ s }}</li>
+        {% endfor %}
+      </ul>
+</div>
+{% endfor %} <!-- Yahan loop ko band karna zaroori tha -->
+{% endblock %}
